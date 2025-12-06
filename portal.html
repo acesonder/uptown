@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Member Portal - Access case management, service coordination, and community support">
+    <title>Portal - Uptown Community Services</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="portal-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Accessibility Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-hands-helping"></i>
+                <span>Uptown Community Services</span>
+            </div>
+            <button class="nav-toggle" aria-label="Toggle navigation" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        
+        <!-- Login Section (Default View) -->
+        <section class="portal-section" id="loginSection">
+            <div class="container">
+                <div class="portal-header">
+                    <h1>Welcome to the Portal</h1>
+                    <p>Access your personalized dashboard for case management and support services</p>
+                </div>
+
+                <div class="login-container">
+                    <!-- Member Login -->
+                    <div class="login-card">
+                        <div class="login-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h2>Member Login</h2>
+                        <p>Access your case information, appointments, and resources</p>
+                        <form id="memberLoginForm" class="login-form">
+                            <div class="form-group">
+                                <label for="memberEmail">Email or Member ID</label>
+                                <input type="text" id="memberEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="memberPassword">Password</label>
+                                <input type="password" id="memberPassword" required>
+                            </div>
+                            <div class="form-options">
+                                <label class="checkbox-label">
+                                    <input type="checkbox"> Remember me
+                                </label>
+                                <a href="#" class="link">Forgot password?</a>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">Login as Member</button>
+                            <p class="form-footer">Don't have an account? <a href="#" class="link">Request access</a></p>
+                        </form>
+                    </div>
+
+                    <!-- Service Provider Login -->
+                    <div class="login-card">
+                        <div class="login-icon provider">
+                            <i class="fas fa-user-nurse"></i>
+                        </div>
+                        <h2>Service Provider</h2>
+                        <p>Access case management tools and client coordination</p>
+                        <form id="providerLoginForm" class="login-form">
+                            <div class="form-group">
+                                <label for="providerEmail">Provider Email</label>
+                                <input type="email" id="providerEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="providerPassword">Password</label>
+                                <input type="password" id="providerPassword" required>
+                            </div>
+                            <div class="form-options">
+                                <label class="checkbox-label">
+                                    <input type="checkbox"> Remember me
+                                </label>
+                                <a href="#" class="link">Forgot password?</a>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">Login as Provider</button>
+                            <p class="form-footer">Need provider access? <a href="#" class="link">Contact admin</a></p>
+                        </form>
+                    </div>
+
+                    <!-- Case Manager Login -->
+                    <div class="login-card">
+                        <div class="login-icon manager">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <h2>Case Manager</h2>
+                        <p>Comprehensive case management and service coordination</p>
+                        <form id="managerLoginForm" class="login-form">
+                            <div class="form-group">
+                                <label for="managerEmail">Manager Email</label>
+                                <input type="email" id="managerEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="managerPassword">Password</label>
+                                <input type="password" id="managerPassword" required>
+                            </div>
+                            <div class="form-options">
+                                <label class="checkbox-label">
+                                    <input type="checkbox"> Remember me
+                                </label>
+                                <a href="#" class="link">Forgot password?</a>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">Login as Manager</button>
+                            <p class="form-footer">Need manager access? <a href="#" class="link">Contact admin</a></p>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="portal-info">
+                    <div class="info-box">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Secure & Confidential</h3>
+                        <p>All information is encrypted and stored securely according to privacy regulations</p>
+                    </div>
+                    <div class="info-box">
+                        <i class="fas fa-phone-volume"></i>
+                        <h3>Need Help?</h3>
+                        <p>Contact support at <strong>1-800-XXX-XXXX</strong> or email <strong>support@uptowncommunity.org</strong></p>
+                    </div>
+                    <div class="info-box">
+                        <i class="fas fa-universal-access"></i>
+                        <h3>Accessibility</h3>
+                        <p>Our portal is designed for accessibility. Need assistance? We're here to help.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Member Dashboard (Hidden by default) -->
+        <section class="portal-section hidden" id="memberDashboard">
+            <div class="container-fluid">
+                <div class="dashboard-header">
+                    <div>
+                        <h1>Welcome back, <span id="memberName">Member</span></h1>
+                        <p>Your personalized support dashboard</p>
+                    </div>
+                    <button class="btn btn-secondary" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Quick Stats -->
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <div class="stat-info">
+                            <h3>Next Appointment</h3>
+                            <p class="stat-value">Tomorrow, 2:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-tasks"></i>
+                        <div class="stat-info">
+                            <h3>Active Goals</h3>
+                            <p class="stat-value">5 in progress</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-file-alt"></i>
+                        <div class="stat-info">
+                            <h3>Documents</h3>
+                            <p class="stat-value">12 available</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-envelope"></i>
+                        <div class="stat-info">
+                            <h3>Messages</h3>
+                            <p class="stat-value">3 unread</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <!-- Main Content Area -->
+                    <div class="main-panel">
+                        <div class="panel-card">
+                            <h2>Upcoming Appointments</h2>
+                            <div class="appointment-list">
+                                <div class="appointment-item">
+                                    <div class="appointment-date">
+                                        <span class="day">12</span>
+                                        <span class="month">DEC</span>
+                                    </div>
+                                    <div class="appointment-info">
+                                        <h4>Case Review Meeting</h4>
+                                        <p><i class="fas fa-user"></i> Sarah Johnson (Case Manager)</p>
+                                        <p><i class="fas fa-clock"></i> 2:00 PM - 3:00 PM</p>
+                                        <p><i class="fas fa-map-marker-alt"></i> Main Office, Room 203</p>
+                                    </div>
+                                    <div class="appointment-actions">
+                                        <button class="btn-icon" title="Join Virtual Meeting"><i class="fas fa-video"></i></button>
+                                        <button class="btn-icon" title="Reschedule"><i class="fas fa-calendar"></i></button>
+                                    </div>
+                                </div>
+                                <div class="appointment-item">
+                                    <div class="appointment-date">
+                                        <span class="day">15</span>
+                                        <span class="month">DEC</span>
+                                    </div>
+                                    <div class="appointment-info">
+                                        <h4>Support Group Session</h4>
+                                        <p><i class="fas fa-users"></i> Community Wellness Group</p>
+                                        <p><i class="fas fa-clock"></i> 6:00 PM - 7:30 PM</p>
+                                        <p><i class="fas fa-map-marker-alt"></i> Community Center</p>
+                                    </div>
+                                    <div class="appointment-actions">
+                                        <button class="btn-icon" title="Join Virtual Meeting"><i class="fas fa-video"></i></button>
+                                        <button class="btn-icon" title="Get Directions"><i class="fas fa-directions"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary">Schedule New Appointment</button>
+                        </div>
+
+                        <div class="panel-card">
+                            <h2>Your Goals & Progress</h2>
+                            <div class="goals-list">
+                                <div class="goal-item">
+                                    <div class="goal-header">
+                                        <h4>Secure stable housing</h4>
+                                        <span class="goal-status active">In Progress</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 60%"></div>
+                                    </div>
+                                    <p>4 of 7 steps completed</p>
+                                </div>
+                                <div class="goal-item">
+                                    <div class="goal-header">
+                                        <h4>Complete job training program</h4>
+                                        <span class="goal-status active">In Progress</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 30%"></div>
+                                    </div>
+                                    <p>3 of 10 modules completed</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="side-panel">
+                        <div class="panel-card">
+                            <h3>Quick Actions</h3>
+                            <div class="action-buttons">
+                                <button class="action-btn">
+                                    <i class="fas fa-comments"></i>
+                                    <span>Message Case Manager</span>
+                                </button>
+                                <button class="action-btn">
+                                    <i class="fas fa-download"></i>
+                                    <span>Download Documents</span>
+                                </button>
+                                <button class="action-btn">
+                                    <i class="fas fa-calendar-plus"></i>
+                                    <span>Schedule Appointment</span>
+                                </button>
+                                <button class="action-btn">
+                                    <i class="fas fa-phone"></i>
+                                    <span>Emergency Contact</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>Resources</h3>
+                            <ul class="resource-list">
+                                <li><a href="#"><i class="fas fa-book"></i> Community Handbook</a></li>
+                                <li><a href="#"><i class="fas fa-map"></i> Service Directory</a></li>
+                                <li><a href="#"><i class="fas fa-heart"></i> Wellness Resources</a></li>
+                                <li><a href="#"><i class="fas fa-phone-square"></i> Crisis Numbers</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>Your Team</h3>
+                            <div class="team-member">
+                                <div class="avatar">SJ</div>
+                                <div>
+                                    <h4>Sarah Johnson</h4>
+                                    <p>Case Manager</p>
+                                </div>
+                            </div>
+                            <div class="team-member">
+                                <div class="avatar">MR</div>
+                                <div>
+                                    <h4>Dr. Mike Roberts</h4>
+                                    <p>Counselor</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Provider Dashboard (Hidden by default) -->
+        <section class="portal-section hidden" id="providerDashboard">
+            <div class="container-fluid">
+                <div class="dashboard-header">
+                    <div>
+                        <h1>Provider Dashboard</h1>
+                        <p>Manage your clients and coordinate services</p>
+                    </div>
+                    <button class="btn btn-secondary" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-info">
+                            <h3>Active Clients</h3>
+                            <p class="stat-value">24</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-day"></i>
+                        <div class="stat-info">
+                            <h3>Today's Appointments</h3>
+                            <p class="stat-value">8</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clipboard-check"></i>
+                        <div class="stat-info">
+                            <h3>Pending Reviews</h3>
+                            <p class="stat-value">5</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-bell"></i>
+                        <div class="stat-info">
+                            <h3>Notifications</h3>
+                            <p class="stat-value">12</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="main-panel">
+                        <div class="panel-card">
+                            <h2>Client List</h2>
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Client ID</th>
+                                            <th>Name</th>
+                                            <th>Status</th>
+                                            <th>Next Appointment</th>
+                                            <th>Priority</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>#00124</td>
+                                            <td>John Smith</td>
+                                            <td><span class="badge active">Active</span></td>
+                                            <td>Dec 12, 2:00 PM</td>
+                                            <td><span class="priority high">High</span></td>
+                                            <td>
+                                                <button class="btn-icon" title="View Details"><i class="fas fa-eye"></i></button>
+                                                <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>#00125</td>
+                                            <td>Jane Doe</td>
+                                            <td><span class="badge active">Active</span></td>
+                                            <td>Dec 13, 10:00 AM</td>
+                                            <td><span class="priority medium">Medium</span></td>
+                                            <td>
+                                                <button class="btn-icon" title="View Details"><i class="fas fa-eye"></i></button>
+                                                <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="side-panel">
+                        <div class="panel-card">
+                            <h3>Quick Tools</h3>
+                            <div class="action-buttons">
+                                <button class="action-btn">
+                                    <i class="fas fa-user-plus"></i>
+                                    <span>Add New Client</span>
+                                </button>
+                                <button class="action-btn">
+                                    <i class="fas fa-file-medical"></i>
+                                    <span>Create Case Note</span>
+                                </button>
+                                <button class="action-btn">
+                                    <i class="fas fa-calendar-plus"></i>
+                                    <span>Schedule Appointment</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Case Manager Dashboard (Hidden by default) -->
+        <section class="portal-section hidden" id="managerDashboard">
+            <div class="container-fluid">
+                <div class="dashboard-header">
+                    <div>
+                        <h1>Case Management Dashboard</h1>
+                        <p>Comprehensive oversight and coordination</p>
+                    </div>
+                    <button class="btn btn-secondary" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-folder-open"></i>
+                        <div class="stat-info">
+                            <h3>Total Cases</h3>
+                            <p class="stat-value">156</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="stat-info">
+                            <h3>Resolved This Month</h3>
+                            <p class="stat-value">23</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div class="stat-info">
+                            <h3>Urgent Cases</h3>
+                            <p class="stat-value">8</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-user-friends"></i>
+                        <div class="stat-info">
+                            <h3>Active Providers</h3>
+                            <p class="stat-value">42</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="main-panel full-width">
+                        <div class="panel-card">
+                            <h2>Case Management Overview</h2>
+                            <div class="tab-container">
+                                <button class="tab-btn active" onclick="switchTab('urgent')">Urgent Cases</button>
+                                <button class="tab-btn" onclick="switchTab('new')">New Intakes</button>
+                                <button class="tab-btn" onclick="switchTab('review')">Pending Review</button>
+                                <button class="tab-btn" onclick="switchTab('all')">All Cases</button>
+                            </div>
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Case ID</th>
+                                            <th>Client</th>
+                                            <th>Case Manager</th>
+                                            <th>Services</th>
+                                            <th>Status</th>
+                                            <th>Last Update</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>#CM-2024-089</td>
+                                            <td>
+                                                <strong>Alex Thompson</strong><br>
+                                                <small>DOB: 1985-03-15</small>
+                                            </td>
+                                            <td>Sarah Johnson</td>
+                                            <td>
+                                                <span class="service-tag">Housing</span>
+                                                <span class="service-tag">Mental Health</span>
+                                            </td>
+                                            <td><span class="badge urgent">Urgent</span></td>
+                                            <td>2 hours ago</td>
+                                            <td>
+                                                <button class="btn-icon" title="View Case"><i class="fas fa-folder-open"></i></button>
+                                                <button class="btn-icon" title="Add Note"><i class="fas fa-plus"></i></button>
+                                                <button class="btn-icon" title="Schedule"><i class="fas fa-calendar"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>#CM-2024-090</td>
+                                            <td>
+                                                <strong>Maria Garcia</strong><br>
+                                                <small>DOB: 1992-07-22</small>
+                                            </td>
+                                            <td>Mike Roberts</td>
+                                            <td>
+                                                <span class="service-tag">Employment</span>
+                                                <span class="service-tag">Child Care</span>
+                                            </td>
+                                            <td><span class="badge active">In Progress</span></td>
+                                            <td>1 day ago</td>
+                                            <td>
+                                                <button class="btn-icon" title="View Case"><i class="fas fa-folder-open"></i></button>
+                                                <button class="btn-icon" title="Add Note"><i class="fas fa-plus"></i></button>
+                                                <button class="btn-icon" title="Schedule"><i class="fas fa-calendar"></i></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="pagination">
+                                <button class="btn-icon"><i class="fas fa-chevron-left"></i></button>
+                                <span>Page 1 of 16</span>
+                                <button class="btn-icon"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Uptown Community Services</h3>
+                    <p>Supporting diverse voices and ensuring inclusive outcomes for all community members.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Uptown Community Services. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="portal-script.js"></script>
+</body>
+</html>
